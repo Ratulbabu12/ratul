@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Search Page</title>
+  <style>
+    /* Reset কিছু মৌলিক */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body, html { height: 100%; font-family: Arial, sans-serif; }
+
+    /* পুরো পেজ কন্টেইনার */
+    .container {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header: logo বামে, menu ডানে */
+    .header {
+      height: 110px;
+      border: 2px solid #2e7d32; /* সবুজ বর্ডার (তুমি চাইলে সরাও) */
+      background-image: url("op.jpg"); /* যদি ব্যাকগ্রাউন্ড ইমেজ দরকার */
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 240px; /* প্রয়োজন মতো পরিবর্তন করো */
+      display: flex;
+      align-items: center;
+      height: 90px;
+    }
+    .logo img {
+      height: 90px;
+      width: auto;
+      display: block;
+    }
+
+    .nav {
+      margin-left: auto; /* বাকি জায়গা নেবে এবং নিয়ে যাবে মেনুকে ডানদিকে */
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .nav a {
+      text-decoration: none;
+      background: white;
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: #111;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+    }
+
+    /* Main: search box-কে পুরো available এলাকায় vertically+horizontally center করা */
+    .main {
+      flex: 1; /* header বাদে বাকি পুরো জায়গা নেবে */
+      background-color: red; /* তুমি চাইলে অন্য রং দেবে */
+      display: flex;
+      justify-content: center; /* horizontal center */
+      align-items: center;     /* vertical center */
+      padding: 40px 20px;
+    }
+
+    /* Search form style (Google style-ish) */
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 60%;
+      max-width: 700px;
+      min-width: 280px;
+    }
+
+    .search-form input[type="search"] {
+      flex: 1;
+      height: 42px;
+      padding: 0 14px;
+      font-size: 18px;
+      border-radius: 24px;
+      border: 1px solid rgba(0,0,0,0.2);
+      outline: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .search-form button {
+      height: 40px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      background: #eee;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    }
+
+    /* Responsive: small screens এ search ছোট হবে */
+    @media (max-width: 480px) {
+      .search-form { width: 92%; }
+      .logo { width: 160px; }
+      .nav a { padding: 5px 8px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <!-- যদি তোমার op.jpg বা অন্য image না থাকে, replace করো বা ব্যবহার করো text -->
+        <img src="op.jpg" alt="Logo (replace op.jpg with your image)">
+      </div>
+
+      <nav class="nav">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Clients</a>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- search form -->
+      <form class="search-form" action="#" method="get" role="search">
+        <input type="search" name="q" placeholder="Search..." aria-label="Search">
+        <button type="submit">Search</button>
+      </form>
+    </main>
+
+    <footer style="height:60px;"></footer>
+  </div>
+</body>
+</html>
